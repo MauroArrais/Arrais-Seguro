@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ArraisSeguro">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
+  <title>ArraisSeguro</title>
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- TELA 1: CONFIGURAÇÃO INICIAL (PRIMEIRO ACESSO) -->
+  <main id="setupView" class="auth-screen hidden" aria-labelledby="setupTitle">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="./icon-192.png" alt="Logo Urso Polar ArraisSeguro" class="brand-logo-lg" width="88" height="88">
+        <h1 id="setupTitle">ArraisSeguro</h1>
+        <p class="subtitle">Bem-vinda, <strong>Adriana Arrais</strong></p>
+      </div>
+
+      <p class="auth-description">
+        Crie sua <strong>Senha Mestra</strong> para proteger seu cofre local e criptografar seus backups na nuvem.
+      </p>
+
+      <form id="setupForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="setupPassword">Senha Mestra (mínimo 6 caracteres)</label>
+          <div class="input-with-action">
+            <input type="password" id="setupPassword" autocomplete="new-password" minlength="6" required placeholder="Digite sua senha mestra">
+            <button type="button" class="icon-btn toggle-vis-btn" data-target="setupPassword" aria-label="Mostrar ou ocultar senha">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="setupConfirmPassword">Confirmar Senha Mestra</label>
+          <div class="input-with-action">
+            <input type="password" id="setupConfirmPassword" autocomplete="new-password" minlength="6" required placeholder="Repita sua senha mestra">
+            <button type="button" class="icon-btn toggle-vis-btn" data-target="setupConfirmPassword" aria-label="Mostrar ou ocultar confirmação">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="setupError" class="error-msg hidden" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Criar Cofre Seguro
+        </button>
+
+        <div id="setupBiometricBox" class="biometric-opt-box hidden">
+          <button type="button" id="setupBiometricBtn" class="btn btn-outline btn-block">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+              <path d="M9 16c1.5 1 4.5 1 6 0"></path>
+            </svg>
+            Ativar Face ID / Touch ID também
+          </button>
+          <p class="helper-text">Opcional: desbloqueio rápido no iPhone.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- TELA 2: TELA DE BLOQUEIO -->
+  <main id="lockView" class="auth-screen hidden" aria-labelledby="lockTitle">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="./icon-192.png" alt="Logo Urso Polar ArraisSeguro" class="brand-logo-lg" width="88" height="88">
+        <h1 id="lockTitle">Cofre Bloqueado</h1>
+        <p class="subtitle">Olá, <strong>Adriana Arrais</strong></p>
+      </div>
+
+      <div id="biometricUnlockSection" class="biometric-unlock hidden">
+        <button type="button" id="biometricUnlockBtn" class="btn btn-primary btn-block btn-lg">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+            <path d="M9 16c1.5 1 4.5 1 6 0"></path>
+          </svg>
+          Desbloquear com Face ID / Touch ID
+        </button>
+        <div class="divider"><span>ou use sua senha</span></div>
+      </div>
+
+      <form id="unlockForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="unlockPassword">Senha Mestra</label>
+          <div class="input-with-action">
+            <input type="password" id="unlockPassword" autocomplete="current-password" required placeholder="Digite sua senha mestra">
+            <button type="button" class="icon-btn toggle-vis-btn" data-target="unlockPassword" aria-label="Mostrar ou ocultar senha">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="unlockError" class="error-msg hidden" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Desbloquear Cofre
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- TELA 3: COFRE PRINCIPAL -->
+  <div id="vaultView" class="app-shell hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-brand">
+          <img src="./icon-192.png" alt="Urso Polar ArraisSeguro" class="brand-logo-sm" width="44" height="44">
+          <div class="header-titles">
+            <h1>ArraisSeguro</h1>
+            <p class="greeting">Olá, Adriana Arrais</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="openBackupBtn" class="btn btn-soft header-btn" aria-label="Backup e Restaurar">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 16V4m0 0-4 4m4-4 4 4"></path>
+              <path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.26A8 8 0 1 0 4 15.25"></path>
+            </svg>
+            <span>Backup</span>
+          </button>
+          <button type="button" id="openSettingsBtn" class="btn btn-soft header-btn" aria-label="Ajustes">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Ajustes</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Buscar por título, usuário ou site..." aria-label="Buscar senhas">
+        <button type="button" id="clearSearchBtn" class="icon-btn hidden" aria-label="Limpar busca">✕</button>
+      </div>
+    </header>
+
+    <main class="vault-main">
+      <div class="vault-toolbar">
+        <span id="vaultCount" class="vault-count">0 senhas salvas</span>
+        <button type="button" id="addEntryBtn" class="btn btn-primary">
+          + Nova Senha
+        </button>
+      </div>
+
+      <section id="vaultList" class="vault-list" aria-live="polite"></section>
+
+      <div id="emptyState" class="empty-state hidden">
+        <img src="./icon-192.png" alt="" class="empty-logo" width="64" height="64">
+        <h2>Nenhuma senha encontrada</h2>
+        <p id="emptyStateText">Toque em <strong>+ Nova Senha</strong> para cadastrar seu primeiro acesso ou restaure um backup da nuvem.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: CADASTRAR / EDITAR SENHA -->
+  <dialog id="entryModal" class="modal-dialog" aria-labelledby="entryModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="entryModalTitle">Nova Senha</h2>
+        <button type="button" class="icon-btn modal-close" data-close="entryModal" aria-label="Fechar">✕</button>
+      </div>
+      <form id="entryForm" class="modal-form" novalidate>
+        <input type="hidden" id="entryId">
+
+        <div class="form-group">
+          <label for="entryTitulo">Título <span class="req">*</span></label>
+          <input type="text" id="entryTitulo" required placeholder="Ex.: Banco, Instagram, E-mail">
+        </div>
+
+        <div class="form-group">
+          <label for="entryUsuario">Usuário / Login / CPF</label>
+          <input type="text" id="entryUsuario" autocomplete="off" autocapitalize="none" placeholder="Ex.: adriana@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="entrySenha">Senha</label>
+          <div class="input-with-action">
+            <input type="password" id="entrySenha" autocomplete="new-password" placeholder="Digite ou gere uma senha forte">
+            <button type="button" class="icon-btn toggle-vis-btn" data-target="entrySenha" aria-label="Mostrar ou ocultar senha">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <button type="button" id="generatePassBtn" class="btn btn-soft btn-sm generate-btn">
+            Gerar Senha Forte (16 caracteres)
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="entrySite">Site (opcional)</label>
+          <input type="url" id="entrySite" autocomplete="off" autocapitalize="none" placeholder="Ex.: https://banco.com.br">
+        </div>
+
+        <div class="form-group">
+          <label for="entryNotas">Notas (opcional)</label>
+          <textarea id="entryNotas" rows="3" placeholder="Observações, perguntas de segurança, PIN..."></textarea>
+        </div>
+
+        <p id="entryFormError" class="error-msg hidden" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="entryModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Senha</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL: BACKUP E RESTAURAÇÃO NA NUVEM -->
+  <dialog id="backupModal" class="modal-dialog" aria-labelledby="backupModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="backupModalTitle">Backup na Nuvem</h2>
+        <button type="button" class="icon-btn modal-close" data-close="backupModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">
+          Seus dados são criptografados com <strong>AES-256-GCM</strong> (PBKDF2 100.000 iterações) no seu dispositivo antes de serem enviados para a planilha privada da Adriana Arrais.
+        </p>
+
+        <div id="backupLoading" class="loading-box hidden" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <span id="backupLoadingText">Processando...</span>
+        </div>
+
+        <p id="backupStatusMsg" class="status-msg hidden" role="status"></p>
+
+        <div class="stack-actions">
+          <button type="button" id="uploadBackupBtn" class="btn btn-primary btn-block">
+            Fazer Backup na Nuvem
+          </button>
+          <button type="button" id="downloadBackupBtn" class="btn btn-outline btn-block">
+            Restaurar Backup da Nuvem
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: AJUSTES -->
+  <dialog id="settingsModal" class="modal-dialog" aria-labelledby="settingsModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Ajustes</h2>
+        <button type="button" class="icon-btn modal-close" data-close="settingsModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-item">
+          <div>
+            <strong>Face ID / Touch ID</strong>
+            <p id="biometricSettingStatus" class="helper-text">Verificando disponibilidade...</p>
+          </div>
+          <button type="button" id="toggleBiometricBtn" class="btn btn-soft btn-sm">Ativar</button>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Bloquear Agora</strong>
+            <p class="helper-text">Fecha o cofre e exige autenticação.</p>
+          </div>
+          <button type="button" id="lockNowBtn" class="btn btn-outline btn-sm">Bloquear</button>
+        </div>
+
+        <div class="setting-item setting-danger">
+          <div>
+            <strong>Redefinir Cofre Local</strong>
+            <p class="helper-text">Apaga os dados locais deste aparelho.</p>
+          </div>
+          <button type="button" id="resetVaultBtn" class="btn btn-danger btn-sm">Redefinir</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: CONFIRMAÇÃO -->
+  <dialog id="confirmModal" class="modal-dialog" aria-labelledby="confirmTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Confirmar Ação</h2>
+        <button type="button" class="icon-btn modal-close" data-close="confirmModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="modal-info"></p>
+        <div class="modal-footer">
+          <button type="button" id="confirmCancelBtn" class="btn btn-outline">Cancelar</button>
+          <button type="button" id="confirmOkBtn" class="btn btn-primary">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: SOLICITAR SENHA MESTRA PARA BACKUP/RESTAURAÇÃO -->
+  <dialog id="masterPromptModal" class="modal-dialog" aria-labelledby="masterPromptTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="masterPromptTitle">Confirmar Senha Mestra</h2>
+        <button type="button" class="icon-btn modal-close" data-close="masterPromptModal" aria-label="Fechar">✕</button>
+      </div>
+      <form id="masterPromptForm" class="modal-form" novalidate>
+        <p class="modal-info">
+          Como você desbloqueou com Face ID / Touch ID, informe sua <strong>Senha Mestra</strong> para criptografar ou descriptografar o backup na nuvem.
+        </p>
+        <div class="form-group">
+          <label for="masterPromptInput">Senha Mestra</label>
+          <input type="password" id="masterPromptInput" autocomplete="current-password" required placeholder="Digite sua senha mestra">
+        </div>
+        <p id="masterPromptError" class="error-msg hidden" role="alert"></p>
+        <div class="modal-footer">
+          <button type="button" id="masterPromptCancelBtn" class="btn btn-outline">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Continuar</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- TOAST DISCRETO -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
